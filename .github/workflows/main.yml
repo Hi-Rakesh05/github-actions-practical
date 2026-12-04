@@ -1,0 +1,34 @@
+
+name: My First GitHub Actions Workflow
+
+# Trigger: Run whenever code is pushed to main
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  first-job:
+    name: Run My First Job
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Download repository code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Display a message
+      - name: Welcome Message
+        run: echo "Welcome to GitHub Actions"
+
+      # Step 3: Display date
+      - name: Check Date
+        run: date
+
+      # Step 4: Check files
+      - name: List Project Files
+        run: ls -la
+
+      # Step 5: Test HTML file
+      - name: Test Application
+        run: test -f index.html && echo "Application file exists successfully"
